@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YellowBet AI Predictor – Guinea</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <style>
+    .console-box {
+      font-family: monospace;
+      background-color: #1a1a1a;
+      padding: 1rem;
+      border-radius: 0.5rem;
+      box-shadow: 0 0 20px #00ff88;
+      color: #00ff88;
+      height: 250px;
+      overflow-y: auto;
+    }
+    .loading-screen {
+      font-family: monospace;
+      background: #000;
+      color: #00ff88;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      flex-direction: column;
+      z-index: 50;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+    }
+    .hidden-screen { display: none; }
+  </style>
+</head>
+<body class="bg-gray-900 text-white font-sans">
+  <div id="loading" class="loading-screen">
+    <p>Loading... Please wait while we set up your experience.</p>
+  </div>
+
+  <div id="mainContent" class="hidden-screen">
+    <header class="w-full bg-gray-800 p-4 flex justify-between items-center">
+      <h1 class="text-xl font-bold text-yellow-400">YellowBet AI Predictor – Guinea</h1>
+      <nav class="space-x-4">
+        <a href="#how" class="hover:text-yellow-400">How it works</a>
+        <a href="#games" class="hover:text-yellow-400">Games</a>
+        <a href="#start" class="hover:text-yellow-400">Start</a>
+      </nav>
+    </header>
+
+    <section class="min-h-screen flex flex-col items-center justify-center px-4 text-center">
+      <h2 class="text-3xl md:text-5xl font-bold mb-6">
+        Gagne de l’argent réel avec nos prédictions IA 🎯
+      </h2>
+      <div class="mb-4 text-lg font-semibold text-yellow-300">
+        👋 Bienvenue sur le service officiel <span class="text-yellow-400">Faraji</span>!
+      </div>
+      <p class="max-w-xl mb-8 text-gray-300">
+        Rejoins des milliers d’utilisateurs qui gagnent déjà avec notre IA sur Aviator, Mines et Penalty.
+        98% précision, prédictions en temps réel et retraits instantanés !
+      </p>
+
+      <!-- ID input for connection -->
+      <input id="userId" type="text" placeholder="Entrer ton ID YellowBet" class="bg-gray-700 text-white p-3 rounded-md mb-4" />
+      <button id="connectButton" class="bg-yellow-500 hover:bg-yellow-600 text-black font-semibold py-2 px-6 rounded-xl text-lg transition">Connecter le compte</button>
+
+      <!-- Success message -->
+      <div id="connectionSuccess" class="hidden text-green-400 font-bold mt-6">
+        <p>Compte ID: <span id="accountIdDisplay">1354567890</span> connecté avec succès ✅</p>
+        <p>Status: Actif | 100% précision | Algorithmes IA analysés</p>
+        <button id="getSignalButton" class="bg-green-500 hover:bg-green-600 text-white font-semibold py-3 px-6 rounded-xl text-lg transition mt-4">Obtenir un signal</button>
+      </div>
+
+      <!-- Error message for deposit -->
+      <div id="errorBox" class="hidden bg-red-600 p-6 rounded-xl max-w-md mx-auto mt-6">
+        <h2 class="text-xl font-bold mb-2">⚠️ Dépôt non trouvé</h2>
+        <p class="mb-4">Il semble que ton solde soit vide. Fais un dépôt de <strong>2000 GNF</strong> pour débloquer l’accès aux signaux et commencer à gagner !</p>
+        <a href="https://lgamigust.com/G0yVJ?sub1=clickid&sub2=ald" target="_blank" id="depositButton" class="inline-block bg-yellow-400 hover:bg-yellow-500 text-black font-bold py-2 px-4 rounded-lg transition">
+          Déposer maintenant sur YellowBet
+        </a>
+      </div>
+    </section>
+
+    <!-- Winners -->
+    <section class="bg-gray-800 py-12 px-6 text-center">
+      <h3 class="text-2xl font-bold text-yellow-400 mb-6">Gagnants du jour (GNF)</h3>
+      <div class="grid md:grid-cols-2 gap-4 text-left max-w-4xl mx-auto text-sm text-green-300">
+        <p>👤 User ID: 1218473422 – 5,325,000 GNF</p>
+        <p>👤 User ID: 9912384741 – 4,800,000 GNF</p>
+        <p>👤 User ID: 3099234822 – 3,900,000 GNF</p>
+        <p>👤 User ID: 1187339121 – 2,750,000 GNF</p>
+        <p>👤 User ID: 4412900113 – 1,980,000 GNF</p>
+      </div>
+    </section>
+
+    <section id="games" class="bg-gray-800 py-12 px-6 text-center">
+      <h3 class="text-2xl font-bold text-yellow-400 mb-6">Jeux supportés</h3>
+      <div class="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+        <div class="bg-gray-700 p-6 rounded-xl shadow-lg">
+          <h4 class="text-xl font-bold mb-2">🎮 Aviator</h4>
+          <p class="text-gray-300">Prédit quand encaisser avant le décollage ! Notre IA détecte les tendances en temps réel.</p>
+        </div>
+        <div class="bg-gray-700 p-6 rounded-xl shadow-lg">
+          <h4 class="text-xl font-bold mb-2">💣 Mines</h4>
+          <p class="text-gray-300">Évite les bombes, encaisse tes gains. Notre système calcule les chemins à faible risque.</p>
+        </div>
+        <div class="bg-gray-700 p-6 rounded-xl shadow-lg">
+          <h4 class="text-xl font-bold mb-2">🥅 Penalty</h4>
+          <p class="text-gray-300">Sache où tirer ou plonger. Bats le gardien avec des prédictions basées sur les données.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="how" class="bg-gray-900 py-12 px-6 text-center">
+      <h3 class="text-2xl font-bold text-yellow-400 mb-6">Comment ça marche ?</h3>
+      <div class="max-w-3xl mx-auto space-y-4 text-gray-300">
+        <p>📡 Notre IA analyse les données en direct 24/7.</p>
+        <p>💡 Elle identifie des schémas pour garantir des gains réguliers.</p>
+        <p>📲 Tu reçois des signaux fiables en temps réel — directement sur ton appareil.</p>
+      </div>
+    </section>
+
+    <section class="bg-black py-12 px-6 text-center">
+      <h3 class="text-xl font-bold text-yellow-400 mb-4">[ Console – Monitoring Log ]</h3>
+      <div class="console-box max-w-3xl mx-auto text-left" id="console">
+        <p>[INFO] Prediction service active ✅</p>
+      </div>
+    </section>
+
+    <footer class="text-center text-gray-500 text-sm py-6">
+      © 2025 YellowBet AI Predictor. Not affiliated with YellowBet. Use responsibly.
+    </footer>
+  </div>
+
+  <script>
+    setTimeout(() => {
+      document.getElementById("loading").classList.add("hidden-screen");
+      document.getElementById("mainContent").classList.remove("hidden-screen");
+    }, 3000);
+
+    document.getElementById("connectButton").addEventListener("click", () => {
+      const userId = document.getElementById("userId").value;
+      if (userId) {
+        document.getElementById("accountIdDisplay").innerText = userId;
+        document.getElementById("connectionSuccess").classList.remove("hidden");
+        document.getElementById("errorBox").classList.add("hidden");
+      }
+    });
+
+    document.getElementById("getSignalButton").addEventListener("click", () => {
+      document.getElementById("errorBox").classList.remove("hidden");
+    });
+  </script>
+</body>
+</html>
